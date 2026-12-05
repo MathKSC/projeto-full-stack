@@ -1,0 +1,120 @@
+:root {
+  --azul: #1d4ed8;
+  --azul-escuro: #1e3a8a;
+  --texto: #0f172a;
+  --texto-suave: #475569;
+  --borda: #c9d5ec;
+  --fundo: #f4f7fd;
+  --erro: #b42318; /* contraste >= 4,5:1 sobre branco e sobre #fdf0ee */
+  --sucesso: #05603a;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); }
+h1 { margin: 0 0 8px; font-size: 1.75rem; }
+a { color: var(--azul); font-weight: 600; }
+
+/* ---------- layout das páginas de login e cadastro ---------- */
+.pagina-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+}
+
+.painel-marca {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  color: #fff;
+  background: linear-gradient(160deg, var(--azul), var(--azul-escuro));
+}
+.painel-marca h2 { margin: 0; font-size: 2.6rem; line-height: 1.1; max-width: 12ch; }
+.painel-marca .marca { margin: 0; font-weight: 700; letter-spacing: 0.04em; }
+
+/* painel some em telas estreitas */
+@media (max-width: 800px) {
+  .pagina-auth { grid-template-columns: 1fr; }
+  .painel-marca { display: none; }
+}
+
+.conteudo-form { display: grid; place-items: center; padding: 24px; }
+
+.cartao {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.cartao-largo { max-width: 600px; }
+
+.grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) { .grade-2 { grid-template-columns: 1fr; } }
+
+.rodape-form { margin: 0; text-align: center; color: var(--texto-suave); }
+
+/* ---------- campo + erro (cor + ícone + texto + borda grossa) ---------- */
+.campo { display: flex; flex-direction: column; gap: 6px; }
+.campo label { font-weight: 600; }
+
+.input {
+  padding: 12px 14px;
+  font-size: 1rem;
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+}
+.input:focus-visible { outline: 3px solid #93b4ff; outline-offset: 1px; border-color: var(--azul); }
+
+.input-erro { border-color: #d92d20; background: #fdf0ee; }
+
+.msg-erro {
+  margin: 0;
+  color: var(--erro);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.msg-erro::before { content: "⚠ "; }
+
+/* ---------- avisos e botões ---------- */
+.aviso { padding: 12px 14px; border-radius: 8px; font-weight: 600; border: 2px solid; }
+.aviso-erro { color: var(--erro); background: #fdf0ee; border-color: #d92d20; }
+.aviso-erro::before { content: "⚠ "; }
+.aviso-sucesso { color: var(--sucesso); background: #e9f7ef; border-color: #12b76a; }
+.aviso-sucesso::before { content: "✔ "; }
+
+.botao {
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: 700;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.botao-primario { background: var(--azul); color: #fff; }
+.botao-primario:hover:not(:disabled) { background: var(--azul-escuro); }
+.botao-secundario { background: #fff; color: var(--azul); border-color: var(--azul); }
+.botao:focus-visible { outline: 3px solid #93b4ff; outline-offset: 2px; }
+.botao:disabled { background: #cbd5e1; color: var(--texto-suave); border-color: transparent; cursor: not-allowed; }
+
+/* ---------- lista de usuários e 404 ---------- */
+.pagina-usuarios { max-width: 960px; margin: 0 auto; padding: 32px 24px; }
+.topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+
+.tabela-wrap { overflow-x: auto; background: #fff; border: 2px solid var(--borda); border-radius: 8px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--borda); }
+th { background: #eaf0fc; }
+tbody tr:last-child td { border-bottom: 0; }
+
+.pagina-centro { min-height: 100vh; display: grid; place-content: center; text-align: center; gap: 8px; }
+.pagina-centro h1 { font-size: 4rem; margin: 0; }
+
+.so-leitor {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}

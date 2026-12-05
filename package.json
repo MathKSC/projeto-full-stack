@@ -1,0 +1,13 @@
+{
+  "name": "projeto-full-stack",
+  "version": "1.0.0",
+  "description": "Aplicação full stack seguindo o roteiro \"Node.js, React e MySQL\": API Node + Express (JWT, bcrypt) · MySQL em Docker · React + TypeScript + Vite.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Matheus Kauan",
+  "license": "MIT",
+  "type": "commonjs"
+}
